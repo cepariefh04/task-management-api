@@ -1,0 +1,94 @@
+class Test
+{
+    function mergeSortArray($a, $b) {
+        $mergedArray = [];
+        foreach($a as $aValue) {
+        	$mergedArray[] = $aValue;
+        }
+
+        foreach($b as $bValue) {
+        	$mergedArray[] = $bValue;
+        }
+
+        $length = 0;
+
+        foreach($mergedArray as $l) { $length++; }
+
+        for($i = 0; $i < $length - 1; $i++){
+          for($j = 0; $j < $length - $i - 1; $j++){
+            if($mergedArray[$j] > $mergedArray[$j + 1]) {
+              $temp = $mergedArray[$j];
+              $mergedArray[$j] = $mergedArray[$j + 1];
+              $mergedArray[$j + 1] = $temp;
+            }
+          }
+        }
+
+        return $mergedArray;
+    }
+
+    function getMissingData($arr){
+    	$missing = [];
+        $min = $arr[0];
+    	$length = 0;
+
+        foreach($arr as $l) { $length++; }
+
+        $max = $arr[$length - 1];
+
+        for($i = $min; $i <= $max; $i++) {
+        	$sameValue = false;
+            foreach($arr as $value) {
+            	if ($i == $value) {
+                	$sameValue = true;
+                    break;
+                }
+            }
+            if (!$sameValue) {
+            	$missing[] = $i;
+            }
+        }
+
+        return $missing;
+    }
+
+    function insertMissingData($arr, $missingData){
+    	$allData = [];
+
+        foreach($arr as $a) { $allData[] = $a; }
+        foreach($missingData as $m){ $allData[] = $m; }
+
+        $n = 0;
+        foreach($allData as $item) { $n++; }
+
+        for($i = 0; $i < $n - 1; $i++){
+          for($j = 0; $j < $n - $i - 1; $j++){
+            if($allData[$j] > $allData[$j+1]){
+              $temp = $allData[$j];
+              $allData[$j] = $allData[$j+1];
+              $allData[$j+1] = $temp;
+            }
+          }
+        }
+
+        return $allData;
+    }
+
+    public function main(){
+        $a = array(11, 36, 65, 135, 98);
+        $b = array();
+        $b[0] = 81;
+        $b[1] = 23;
+        $b[2] = 50;
+        $b[3] = 155;
+
+        $c = $this->mergeSortArray($a, $b);
+        $i = $this->getMissingData($c);
+		$d = $this->insertMissingData($c, $i);
+        echo "Hasil: " . implode("? ", $d) . "\n";
+    }
+}
+
+$t = new Test();
+$t->main();
+?>
